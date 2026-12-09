@@ -2,7 +2,7 @@
 
 [简体中文](./README.md) | [English](./README_en.md)
 
-An AI-assisted workflow for turning long-form video into candidate highlight clips.
+AI Highlight Clip uses Whisper transcription, LLM scoring, and FFmpeg to turn courses, interviews, and live recordings into reviewable short-clip candidates.
 
 The project combines speech recognition, LLM-assisted content scoring, timeline selection, video clipping, and subtitle generation. It helps teams working with courses, interviews, and live recordings reduce the time required for initial review. Final editorial and publishing decisions remain human responsibilities.
 
