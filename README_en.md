@@ -6,6 +6,8 @@ Start with a shortlist when a course, interview, or livestream is too long to re
 
 Public Python source. Running it uses Whisper, FFmpeg, and a model endpoint for scoring. The screenshots show the controls, logs, and an existing batch-processing example.
 
+[Quick start](#quick-start) · [Screenshots](#screenshots-and-demo) · [Workflow](#using-the-interface-and-workflow) · [Contact](#contact)
+
 ## Example workflow
 
 For an hour-long interview, ask for several short candidates around one topic. Review each clip in context before choosing which one to keep and how to title it.
@@ -67,6 +69,20 @@ python yanqu_highlight_clip.py
 ```
 
 Typical usage follows the interface top to bottom: configure the API key and recognition model → select a video file or directory → set clip count, target duration, highlight keywords, and subtitle options → start the job → review the candidates in `output_clips` and approve them manually.
+
+## Using the interface and workflow
+
+### Choose footage and selection criteria
+
+Provide one authorized video or a folder of material. Choose a language and transcription model, then set the topic, target length, and number of candidates. Try a short sample before running a long batch.
+
+### Transcription, candidates, and scoring
+
+Whisper produces timestamped subtitles. The program builds subtitle windows using the target duration, tolerance, and step, then scores candidates using prompts and keywords. Highly overlapping clips are filtered. Review the candidates in their original context.
+
+### Review exports and titles
+
+FFmpeg renders the selected time ranges. Check whether each clip starts with enough context, ends cleanly, and spells names and numbers correctly. Review the suggested title against the actual clip before using it.
 
 ## Context
 
@@ -132,11 +148,11 @@ Core technologies: Python, OpenAI Whisper, DashScope, Pydantic, FFmpeg, and PyQt
 - [AB-Video-Deduplicator](https://github.com/toki-plus/AB-Video-Deduplicator) — Experimental video re-creation tool based on high-frame-rate blending
 - [netease-downloader](https://github.com/toki-plus/netease-downloader) — Netease Cloud Music desktop downloader: QR login, queue, ID3 tagging
 
-## Get in touch
+## Contact
 
-If the tool helped you find a clip worth keeping, I’d appreciate a star. I’d also like to hear which moments it missed or cut at the wrong point.
+If you’re interested in this project, consider giving it a star. Your support encourages me to keep improving it.
 
-My email and other projects are on [my GitHub profile](https://github.com/toki-plus). You’re welcome to email me about working together, too.
+If you’d like to learn more, share feedback, or discuss a collaboration, you can reach me through [my GitHub profile](https://github.com/toki-plus).
 
 ## License
 
