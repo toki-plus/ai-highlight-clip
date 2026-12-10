@@ -6,7 +6,19 @@ Start with a shortlist when a course, interview, or livestream is too long to re
 
 Public Python source. Running it uses Whisper, FFmpeg, and a model endpoint for scoring. The screenshots show the controls, logs, and an existing batch-processing example.
 
-[Quick start](#quick-start) · [Screenshots](#screenshots-and-demo) · [Workflow](#using-the-interface-and-workflow) · [Contact](#contact)
+[Background](#context) · [Screenshots](#screenshots-and-demo) · [Workflow](#using-the-interface-and-workflow) · [Quick start](#quick-start) · [Contact](#contact)
+
+## Context
+
+Finding reusable moments in hours of video normally requires watching the full recording, noting timestamps, cutting clips, and recreating titles and subtitles. The process is time-consuming and editorial criteria can vary between reviewers.
+
+AI Highlight Clip separates the initial review into observable stages while keeping keywords, target duration, and clip count configurable.
+
+## Intended Users
+
+- Course, interview, podcast, and live-content teams
+- Operations teams processing large volumes of long-form video
+- Developers studying AI-assisted video understanding and editing
 
 ## Example workflow
 
@@ -24,6 +36,30 @@ For an hour-long interview, ask for several short candidates around one topic. R
   <br>
   <em>Batch example: triaging a 30-episode 4K series (~44 GB of footage) into 30 topic-specific candidate highlight clips.</em>
 </p>
+
+## Capabilities
+
+- **Timestamped transcription**: integrates OpenAI Whisper to transcribe speech into timestamped subtitle text, with multi-language support and a choice of model sizes to balance accuracy against hardware
+- **Candidates from the subtitle timeline**: generate and score clips using the target duration, tolerance, and scan step
+- **LLM content scoring**: a large language model reads the transcript in context and assigns a highlight score to each candidate segment, guided by user prompts and custom keywords
+- **Candidate ranking**: segments are ranked on three signals — LLM score, keyword density, and content overlap — and the top N are selected with duplicates removed to avoid near-identical clips
+- **Draft title generation (human-reviewed)**: produces a draft title for each selected clip as a starting point for editors; final titles are confirmed by a human before use
+- **Subtitle layout optimization**: clips are cut and subtitles rendered with FFmpeg; a built-in line-breaking algorithm improves where subtitles wrap and how they read, with custom font support
+- **Batch processing and desktop UI**: accepts a single file or an entire directory (a full course or series), shows progress and live logs in a PyQt5 interface, and opens the output folder in one click
+
+## Using the interface and workflow
+
+### Choose footage and selection criteria
+
+Provide one authorized video or a folder of material. Choose a language and transcription model, then set the topic, target length, and number of candidates. Try a short sample before running a long batch.
+
+### Transcription, candidates, and scoring
+
+Whisper produces timestamped subtitles. The program builds subtitle windows using the target duration, tolerance, and step, then scores candidates using prompts and keywords. Highly overlapping clips are filtered. Review the candidates in their original context.
+
+### Review exports and titles
+
+FFmpeg renders the selected time ranges. Check whether each clip starts with enough context, ends cleanly, and spells names and numbers correctly. Review the suggested title against the actual clip before using it.
 
 ## Quick Start
 
@@ -69,42 +105,6 @@ python yanqu_highlight_clip.py
 ```
 
 Typical usage follows the interface top to bottom: configure the API key and recognition model → select a video file or directory → set clip count, target duration, highlight keywords, and subtitle options → start the job → review the candidates in `output_clips` and approve them manually.
-
-## Using the interface and workflow
-
-### Choose footage and selection criteria
-
-Provide one authorized video or a folder of material. Choose a language and transcription model, then set the topic, target length, and number of candidates. Try a short sample before running a long batch.
-
-### Transcription, candidates, and scoring
-
-Whisper produces timestamped subtitles. The program builds subtitle windows using the target duration, tolerance, and step, then scores candidates using prompts and keywords. Highly overlapping clips are filtered. Review the candidates in their original context.
-
-### Review exports and titles
-
-FFmpeg renders the selected time ranges. Check whether each clip starts with enough context, ends cleanly, and spells names and numbers correctly. Review the suggested title against the actual clip before using it.
-
-## Context
-
-Finding reusable moments in hours of video normally requires watching the full recording, noting timestamps, cutting clips, and recreating titles and subtitles. The process is time-consuming and editorial criteria can vary between reviewers.
-
-AI Highlight Clip separates the initial review into observable stages while keeping keywords, target duration, and clip count configurable.
-
-## Intended Users
-
-- Course, interview, podcast, and live-content teams
-- Operations teams processing large volumes of long-form video
-- Developers studying AI-assisted video understanding and editing
-
-## Capabilities
-
-- **Timestamped transcription**: integrates OpenAI Whisper to transcribe speech into timestamped subtitle text, with multi-language support and a choice of model sizes to balance accuracy against hardware
-- **Candidates from the subtitle timeline**: generate and score clips using the target duration, tolerance, and scan step
-- **LLM content scoring**: a large language model reads the transcript in context and assigns a highlight score to each candidate segment, guided by user prompts and custom keywords
-- **Candidate ranking**: segments are ranked on three signals — LLM score, keyword density, and content overlap — and the top N are selected with duplicates removed to avoid near-identical clips
-- **Draft title generation (human-reviewed)**: produces a draft title for each selected clip as a starting point for editors; final titles are confirmed by a human before use
-- **Subtitle layout optimization**: clips are cut and subtitles rendered with FFmpeg; a built-in line-breaking algorithm improves where subtitles wrap and how they read, with custom font support
-- **Batch processing and desktop UI**: accepts a single file or an entire directory (a full course or series), shows progress and live logs in a PyQt5 interface, and opens the output folder in one click
 
 ## Workflow
 
