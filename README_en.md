@@ -1,10 +1,27 @@
-# AI Highlight Clip
+# AI Highlight Clip · Find short clips in long recordings
 
-[简体中文](./README.md) | [English](./README_en.md)
+[简体中文](./README.md)
 
-AI Highlight Clip uses Whisper transcription, LLM scoring, and FFmpeg to turn courses, interviews, and live recordings into reviewable short-clip candidates.
+Start with a shortlist when a course, interview, or livestream is too long to review manually. The app transcribes speech with timestamps, scores candidate moments against your topic and duration settings, and exports draft clips with subtitles and title ideas.
 
-The project combines speech recognition, LLM-assisted content scoring, timeline selection, video clipping, and subtitle generation. It helps teams working with courses, interviews, and live recordings reduce the time required for initial review. Final editorial and publishing decisions remain human responsibilities.
+Public Python source. Running it uses Whisper, FFmpeg, and a model endpoint for scoring. The screenshots show the controls, logs, and an existing batch-processing example.
+
+## Example workflow
+
+For an hour-long interview, ask for several short candidates around one topic. Review each clip in context before choosing which one to keep and how to title it.
+
+## Screenshots and demo
+
+<p align="center">
+  <img src="./images/cover_tool.png" alt="Main interface" width="800"/>
+  <br>
+  <em>Main interface: configuration, task progress, and logs in one window.</em>
+</p>
+<p align="center">
+  <img src="./images/cover_demo.png" alt="Batch processing example" width="800"/>
+  <br>
+  <em>Batch example: triaging a 30-episode 4K series (~44 GB of footage) into 30 topic-specific candidate highlight clips.</em>
+</p>
 
 ## Context
 
@@ -27,19 +44,6 @@ AI Highlight Clip separates the initial review into observable stages while keep
 - **Draft title generation (human-reviewed)**: produces a draft title for each selected clip as a starting point for editors; final titles are confirmed by a human before use
 - **Subtitle layout optimization**: clips are cut and subtitles rendered with FFmpeg; a built-in line-breaking algorithm improves where subtitles wrap and how they read, with custom font support
 - **Batch processing and desktop UI**: accepts a single file or an entire directory (a full course or series), shows progress and live logs in a PyQt5 interface, and opens the output folder in one click
-
-## 📸 Screenshots
-
-<p align="center">
-  <img src="./images/cover_tool.png" alt="Main interface" width="800"/>
-  <br>
-  <em>Main interface: configuration, task progress, and logs in one window.</em>
-</p>
-<p align="center">
-  <img src="./images/cover_demo.png" alt="Batch processing example" width="800"/>
-  <br>
-  <em>Batch example: triaging a 30-episode 4K series (~44 GB of footage) into 30 topic-specific candidate highlight clips.</em>
-</p>
 
 ## Workflow
 
@@ -136,10 +140,10 @@ The project validates an end-to-end path from unstructured long-form video to st
 
 See [LICENSE](./LICENSE).
 
+## Save this project
 
-## Finance and Quantitative Projects
+Star this project if you regularly review courses, interviews, or livestreams for short clips.
 
-If you’re interested in financial markets, quantitative trading, or trading tools, explore my work at [TokiQuantLab](https://github.com/TokiQuantLab).
+## About the author
 
-- [Toki Finance Daily](https://github.com/TokiQuantLab/toki-finance-daily) — A daily market brief with financial news, economic events, and technical data.
-- [TokiQuantLab EA](https://github.com/TokiQuantLab/toki-mt5-trading-assistant) — An MT5 workspace for charting, batch orders, and position management, with a demo-account edition.
+Explore my other tools, MetaTrader projects, and market research on [Toki’s GitHub profile](https://github.com/toki-plus).
